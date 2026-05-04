@@ -1,0 +1,1 @@
+# ifg-sentinela-financas-ubiquitous-architecture
