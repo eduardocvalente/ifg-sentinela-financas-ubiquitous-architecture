@@ -1,0 +1,39 @@
+<Project Sdk="Microsoft.NET.Sdk.Worker">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <OutputType>WinExe</OutputType>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <ApplicationIcon Condition="Exists('app.ico')">app.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <Target Name="GerarIcone" BeforeTargets="PrepareForBuild">
+    <Exec Condition="!Exists('$(MSBuildProjectDirectory)\app.ico')"
+          Command="powershell -NoProfile -ExecutionPolicy Bypass -File &quot;$(MSBuildProjectDirectory)\..\..\criar-icone.ps1&quot; -OutputPath &quot;$(MSBuildProjectDirectory)\app.ico&quot;"
+          WorkingDirectory="$(MSBuildProjectDirectory)" />
+    <PropertyGroup>
+      <ApplicationIcon Condition="Exists('$(MSBuildProjectDirectory)\app.ico')">app.ico</ApplicationIcon>
+    </PropertyGroup>
+  </Target>
+
+  <PropertyGroup>
+    <UserSecretsId>dotnet-sentinela_finance.worker-a19b0ca6-7fc5-4cf9-98a5-5b1412b6241f</UserSecretsId>
+    <RootNamespace>sentinela_finance.worker</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="8.0.10">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.Extensions.Hosting" Version="8.0.1" />
+    <PackageReference Include="Microsoft.Extensions.Hosting.WindowsServices" Version="8.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\sentinela-finance.domain\sentinela-finance.domain.csproj" />
+    <ProjectReference Include="..\sentinela-finance.application\sentinela-finance.application.csproj" />
+    <ProjectReference Include="..\sentinela-finance.infra\sentinela-finance.infra.csproj" />
+  </ItemGroup>
+</Project>

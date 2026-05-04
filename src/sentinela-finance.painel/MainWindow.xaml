@@ -1,0 +1,231 @@
+<Window x:Class="sentinela_finance.painel.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="Sentinela Finance — Painel de Monitoramento"
+        Height="600" Width="900"
+        Background="#1E1E2E">
+
+    <Window.Resources>
+        <Style TargetType="TextBlock" x:Key="LabelStyle">
+            <Setter Property="Foreground" Value="#CDD6F4"/>
+            <Setter Property="FontFamily" Value="Segoe UI"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Cabeçalho -->
+        <Grid Grid.Row="0" Margin="0,0,0,12">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+
+                <!-- Logo interativo -->
+                <Button x:Name="BtnLogo" Cursor="Hand" Margin="0,0,12,0"
+                        VerticalAlignment="Center" Click="BtnLogo_Click"
+                        ToolTip="Sentinela Finance — clique para detalhes">
+                    <Button.Style>
+                        <Style TargetType="Button">
+                            <Setter Property="Background" Value="Transparent"/>
+                            <Setter Property="BorderThickness" Value="0"/>
+                            <Setter Property="Padding" Value="0"/>
+                            <Setter Property="RenderTransformOrigin" Value="0.5,0.5"/>
+                            <Setter Property="RenderTransform">
+                                <Setter.Value>
+                                    <ScaleTransform ScaleX="1" ScaleY="1"/>
+                                </Setter.Value>
+                            </Setter>
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="Button">
+                                        <ContentPresenter/>
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                            <Style.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Trigger.EnterActions>
+                                        <BeginStoryboard>
+                                            <Storyboard>
+                                                <DoubleAnimation Storyboard.TargetProperty="RenderTransform.(ScaleTransform.ScaleX)"
+                                                                 To="1.12" Duration="0:0:0.18">
+                                                    <DoubleAnimation.EasingFunction>
+                                                        <CubicEase EasingMode="EaseOut"/>
+                                                    </DoubleAnimation.EasingFunction>
+                                                </DoubleAnimation>
+                                                <DoubleAnimation Storyboard.TargetProperty="RenderTransform.(ScaleTransform.ScaleY)"
+                                                                 To="1.12" Duration="0:0:0.18">
+                                                    <DoubleAnimation.EasingFunction>
+                                                        <CubicEase EasingMode="EaseOut"/>
+                                                    </DoubleAnimation.EasingFunction>
+                                                </DoubleAnimation>
+                                            </Storyboard>
+                                        </BeginStoryboard>
+                                    </Trigger.EnterActions>
+                                    <Trigger.ExitActions>
+                                        <BeginStoryboard>
+                                            <Storyboard>
+                                                <DoubleAnimation Storyboard.TargetProperty="RenderTransform.(ScaleTransform.ScaleX)"
+                                                                 To="1" Duration="0:0:0.15"/>
+                                                <DoubleAnimation Storyboard.TargetProperty="RenderTransform.(ScaleTransform.ScaleY)"
+                                                                 To="1" Duration="0:0:0.15"/>
+                                            </Storyboard>
+                                        </BeginStoryboard>
+                                    </Trigger.ExitActions>
+                                </Trigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Button.Style>
+
+                    <Viewbox Width="46" Height="54">
+                        <Canvas Width="160" Height="205">
+                            <!-- Escudo principal -->
+                            <Path Data="M80,0 L160,30 L160,125 Q160,175 80,205 Q0,175 0,125 L0,30 Z"
+                                  Fill="#0f172a" Stroke="#38bdf8" StrokeThickness="3"/>
+                            <!-- Borda interna do escudo -->
+                            <Path Data="M80,15 L150,42 L150,122 Q150,165 80,192 Q10,165 10,122 L10,42 Z"
+                                  Fill="Transparent" Stroke="#38bdf8" StrokeThickness="1" Opacity="0.3"/>
+                            <!-- Gráfico de linha -->
+                            <Polyline Points="15,130 35,105 55,115 70,88 90,95 108,70 130,85 145,60"
+                                      Stroke="#34d399" StrokeThickness="2.5" Fill="Transparent"
+                                      StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"/>
+                            <!-- Olho - contorno -->
+                            <Ellipse x:Name="LogoOlho" Canvas.Left="50" Canvas.Top="92" Width="60" Height="36"
+                                     Stroke="#38bdf8" StrokeThickness="2" Fill="Transparent" Opacity="0.85"/>
+                            <!-- Linhas laterais do olho -->
+                            <Line X1="24" Y1="110" X2="42" Y2="110" Stroke="#38bdf8" StrokeThickness="1.2" Opacity="0.4"/>
+                            <Line X1="118" Y1="110" X2="136" Y2="110" Stroke="#38bdf8" StrokeThickness="1.2" Opacity="0.4"/>
+                            <!-- Íris -->
+                            <Ellipse Canvas.Left="72" Canvas.Top="102" Width="16" Height="16"
+                                     Fill="#38bdf8" Opacity="0.9"/>
+                            <!-- Pupila -->
+                            <Ellipse Canvas.Left="76" Canvas.Top="106" Width="8" Height="8"
+                                     Fill="#0f172a"/>
+                            <!-- Brilho -->
+                            <Ellipse Canvas.Left="70" Canvas.Top="100" Width="4" Height="4"
+                                     Fill="#7dd3fc" Opacity="0.7"/>
+                            <!-- Animação de pulso sutil no olho -->
+                            <Canvas.Triggers>
+                                <EventTrigger RoutedEvent="Loaded">
+                                    <BeginStoryboard>
+                                        <Storyboard>
+                                            <DoubleAnimation Storyboard.TargetName="LogoOlho"
+                                                             Storyboard.TargetProperty="Opacity"
+                                                             From="0.4" To="0.95" Duration="0:0:2.2"
+                                                             AutoReverse="True" RepeatBehavior="Forever">
+                                                <DoubleAnimation.EasingFunction>
+                                                    <SineEase EasingMode="EaseInOut"/>
+                                                </DoubleAnimation.EasingFunction>
+                                            </DoubleAnimation>
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </EventTrigger>
+                            </Canvas.Triggers>
+                        </Canvas>
+                    </Viewbox>
+                </Button>
+
+                <!-- Textos alinhados verticalmente ao lado do logo -->
+                <StackPanel Orientation="Vertical" VerticalAlignment="Center">
+                    <TextBlock Text="Sentinela Finance" FontSize="22" FontWeight="Bold"
+                               Foreground="#CBA6F7" FontFamily="Segoe UI"/>
+                    <TextBlock Text="— Monitoramento em Tempo Real" FontSize="14"
+                               Foreground="#A6ADC8" FontFamily="Segoe UI" Margin="0,1,0,0"/>
+                </StackPanel>
+            </StackPanel>
+
+            <Button x:Name="BtnConfiguracoes" Content="⚙ Configurações"
+                    HorizontalAlignment="Right" VerticalAlignment="Center"
+                    Background="#313244" Foreground="#CDD6F4" BorderThickness="0"
+                    Padding="12,6" FontFamily="Segoe UI" FontSize="13" Cursor="Hand"
+                    Click="BtnConfiguracoes_Click"/>
+        </Grid>
+
+        <!-- Barra de status -->
+        <Border x:Name="BarraStatus" Grid.Row="1" Background="#313244" CornerRadius="6" Padding="12,8" Margin="0,0,0,12">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="Status MQTT: " Style="{StaticResource LabelStyle}" FontWeight="SemiBold"/>
+                <TextBlock x:Name="TxtStatus" Text="Desconectado" Foreground="#F38BA8"
+                           FontFamily="Segoe UI"/>
+                <TextBlock Text="   |   " Foreground="#585B70" Style="{StaticResource LabelStyle}"/>
+                <TextBlock Text="Última atualização: " Style="{StaticResource LabelStyle}"/>
+                <TextBlock x:Name="TxtUltimaAtualizacao" Text="—" Style="{StaticResource LabelStyle}"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Painel de boas-vindas (primeiro uso) -->
+        <Border x:Name="PanelBoasVindas" Grid.Row="2"
+                Background="#313244" CornerRadius="8" Visibility="Collapsed">
+            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+
+                <!-- Logo -->
+                <Viewbox Width="72" Height="88" HorizontalAlignment="Center" Margin="0,0,0,20">
+                    <Canvas Width="160" Height="205">
+                        <Path Data="M80,0 L160,30 L160,125 Q160,175 80,205 Q0,175 0,125 L0,30 Z"
+                              Fill="#0f172a" Stroke="#38bdf8" StrokeThickness="3"/>
+                        <Path Data="M80,15 L150,42 L150,122 Q150,165 80,192 Q10,165 10,122 L10,42 Z"
+                              Fill="Transparent" Stroke="#38bdf8" StrokeThickness="1" Opacity="0.3"/>
+                        <Polyline Points="15,130 35,105 55,115 70,88 90,95 108,70 130,85 145,60"
+                                  Stroke="#34d399" StrokeThickness="2.5" Fill="Transparent"
+                                  StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"/>
+                        <Ellipse Canvas.Left="50" Canvas.Top="92" Width="60" Height="36"
+                                 Stroke="#38bdf8" StrokeThickness="2" Fill="Transparent" Opacity="0.7"/>
+                        <Ellipse Canvas.Left="72" Canvas.Top="102" Width="16" Height="16"
+                                 Fill="#38bdf8" Opacity="0.9"/>
+                        <Ellipse Canvas.Left="76" Canvas.Top="106" Width="8" Height="8"
+                                 Fill="#0f172a"/>
+                    </Canvas>
+                </Viewbox>
+
+                <TextBlock Text="Configuração Inicial Necessária"
+                           FontSize="20" FontWeight="Bold"
+                           Foreground="#CBA6F7" FontFamily="Segoe UI"
+                           HorizontalAlignment="Center"/>
+
+                <TextBlock TextWrapping="Wrap" TextAlignment="Center"
+                           MaxWidth="420" Margin="0,10,0,28"
+                           Foreground="#A6ADC8" FontFamily="Segoe UI" FontSize="14"
+                           LineHeight="22">
+                    Informe a conexão com o banco de dados PostgreSQL e o broker MQTT para
+                    iniciar o monitoramento financeiro em tempo real.
+                </TextBlock>
+
+                <Button x:Name="BtnConfigurarAgora"
+                        Content="⚙  Configurar agora"
+                        HorizontalAlignment="Center"
+                        Background="#CBA6F7" Foreground="#1E1E2E"
+                        BorderThickness="0" Padding="28,10"
+                        FontFamily="Segoe UI" FontWeight="SemiBold" FontSize="14"
+                        Cursor="Hand" Click="BtnConfigurarAgora_Click"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Lista de alertas -->
+        <ListView x:Name="ListaAlertas" Grid.Row="2"
+                  Background="#181825" BorderThickness="0"
+                  Foreground="#CDD6F4">
+            <ListView.View>
+                <GridView>
+                    <GridViewColumn Header="Hora"    Width="130" DisplayMemberBinding="{Binding Momento}"/>
+                    <GridViewColumn Header="CNPJ"    Width="130" DisplayMemberBinding="{Binding Cnpj}"/>
+                    <GridViewColumn Header="Nível"   Width="90"  DisplayMemberBinding="{Binding Nivel}"/>
+                    <GridViewColumn Header="Mensagem" Width="480" DisplayMemberBinding="{Binding Mensagem}"/>
+                </GridView>
+            </ListView.View>
+            <ListView.ItemContainerStyle>
+                <Style TargetType="ListViewItem">
+                    <Setter Property="Background" Value="{Binding CorFundo}"/>
+                    <Setter Property="Foreground" Value="#1E1E2E"/>
+                    <Setter Property="Margin"     Value="0,2"/>
+                    <Setter Property="Padding"    Value="4"/>
+                </Style>
+            </ListView.ItemContainerStyle>
+        </ListView>
+    </Grid>
+</Window>

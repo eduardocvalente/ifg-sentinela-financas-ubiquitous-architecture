@@ -1,0 +1,32 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\sentinela-finance.domain\sentinela-finance.domain.csproj" />
+    <ProjectReference Include="..\sentinela-finance.application\sentinela-finance.application.csproj" />
+    <ProjectReference Include="..\sentinela-finance.infra\sentinela-finance.infra.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="MQTTnet" Version="4.3.7.1207" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <RootNamespace>sentinela_finance.painel</RootNamespace>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <ApplicationIcon Condition="Exists('app.ico')">app.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <Target Name="GerarIcone" BeforeTargets="PrepareForBuild">
+    <Exec Condition="!Exists('$(MSBuildProjectDirectory)\app.ico')"
+          Command="powershell -NoProfile -ExecutionPolicy Bypass -File &quot;$(MSBuildProjectDirectory)\..\..\criar-icone.ps1&quot; -OutputPath &quot;$(MSBuildProjectDirectory)\app.ico&quot;"
+          WorkingDirectory="$(MSBuildProjectDirectory)" />
+    <PropertyGroup>
+      <ApplicationIcon Condition="Exists('$(MSBuildProjectDirectory)\app.ico')">app.ico</ApplicationIcon>
+    </PropertyGroup>
+  </Target>
+
+</Project>

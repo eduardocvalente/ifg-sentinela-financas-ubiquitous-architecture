@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>SentinelaFinance-Instalar</AssemblyName>
+    <RootNamespace>sentinela_finance.setup</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon Condition="Exists('app.ico')">app.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <Target Name="GerarIcone" BeforeTargets="PrepareForBuild">
+    <Exec Condition="!Exists('$(MSBuildProjectDirectory)\app.ico')"
+          Command="powershell -NoProfile -ExecutionPolicy Bypass -File &quot;$(MSBuildProjectDirectory)\..\..\criar-icone.ps1&quot; -OutputPath &quot;$(MSBuildProjectDirectory)\app.ico&quot;"
+          WorkingDirectory="$(MSBuildProjectDirectory)" />
+    <PropertyGroup>
+      <ApplicationIcon Condition="Exists('$(MSBuildProjectDirectory)\app.ico')">app.ico</ApplicationIcon>
+    </PropertyGroup>
+  </Target>
+
+  <!-- payload.zip é injetado por publicar.ps1 antes de compilar -->
+  <ItemGroup Condition="Exists('payload.zip')">
+    <EmbeddedResource Include="payload.zip" LogicalName="payload.zip"/>
+  </ItemGroup>
+
+</Project>

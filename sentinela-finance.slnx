@@ -1,0 +1,13 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/sentinela-finance.application/sentinela-finance.application.csproj" />
+    <Project Path="src/sentinela-finance.domain/sentinela-finance.domain.csproj" />
+    <Project Path="src/sentinela-finance.infra/sentinela-finance.infra.csproj" />
+    <Project Path="src/sentinela-finance.painel/sentinela-finance.painel.csproj" />
+    <Project Path="src/sentinela-finance.worker/sentinela-finance.worker.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/sentinela-finance.application.tests/sentinela-finance.application.tests.csproj" />
+    <Project Path="tests/sentinela-finance.domain.tests/sentinela-finance.domain.tests.csproj" />
+  </Folder>
+</Solution>
